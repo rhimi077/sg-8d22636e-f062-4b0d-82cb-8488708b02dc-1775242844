@@ -1,15 +1,21 @@
-import { Hero } from "@/components/Hero";
-import { FeaturedDestinations } from "@/components/FeaturedDestinations";
-import { PopularProvinces } from "@/components/PopularProvinces";
+import { HeroSlider } from "@/components/HeroSlider";
+import { CategoryFilter } from "@/components/CategoryFilter";
+import { AnimatedStats } from "@/components/AnimatedStats";
+import { ExperiencesSection } from "@/components/ExperiencesSection";
+import { GalleryGrid } from "@/components/GalleryGrid";
+import { CTASection } from "@/components/CTASection";
 import { AdBanner } from "@/components/AdBanner";
 
 export default function HomePage() {
   return (
     <main>
-      <Hero />
-      <FeaturedDestinations />
+      <HeroSlider />
+      <CategoryFilter />
+      <AnimatedStats />
+      <ExperiencesSection />
       <AdBanner />
-      <PopularProvinces />
+      <GalleryGrid />
+      <CTASection />
     </main>
   );
 }
