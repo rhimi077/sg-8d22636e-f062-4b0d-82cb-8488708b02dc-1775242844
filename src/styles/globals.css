@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Libre+Franklin:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,73 +6,43 @@
 
 @layer base {
   :root {
-    /* Afghan Travel Guide Color System */
-    /* Inspired by Band-e-Amir lakes and Afghan landscapes */
-    --background: 42 25% 97%;
-    --foreground: 30 15% 15%;
-    
-    --primary: 210 85% 45%;
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 25 45% 55%;
-    --secondary-foreground: 0 0% 100%;
-    
-    --accent: 40 85% 58%;
-    --accent-foreground: 30 15% 15%;
-    
-    --muted: 42 20% 92%;
-    --muted-foreground: 30 10% 40%;
+    /* Afghan-inspired color palette */
+    --background: 40 20% 97%;
+    --foreground: 220 20% 15%;
     
     --card: 0 0% 100%;
-    --card-foreground: 30 15% 15%;
+    --card-foreground: 220 20% 15%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 30 15% 15%;
+    --popover-foreground: 220 20% 15%;
     
-    --border: 42 20% 88%;
-    --input: 42 20% 88%;
-    --ring: 210 85% 45%;
+    /* Primary: Deep sapphire blue (Band-e-Amir lakes) */
+    --primary: 220 70% 45%;
+    --primary-foreground: 0 0% 100%;
     
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    /* Secondary: Warm amber/terracotta */
+    --secondary: 25 75% 55%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent: Golden highlights */
+    --accent: 45 85% 60%;
+    --accent-foreground: 220 20% 15%;
+    
+    --muted: 40 15% 92%;
+    --muted-foreground: 220 15% 40%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 70% 45%;
     
     --radius: 0.5rem;
     
-    /* Custom Afghan Travel Guide tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(210 85% 45% / 0.9) 0%, hsl(210 65% 35% / 0.95) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(40 85% 58%) 0%, hsl(25 75% 60%) 100%);
-    --shadow-soft: 0 4px 24px -4px hsl(210 85% 45% / 0.12);
-    --shadow-medium: 0 8px 32px -8px hsl(210 85% 45% / 0.2);
-  }
-
-  .dark {
-    --background: 30 15% 12%;
-    --foreground: 42 25% 95%;
-    
-    --primary: 210 85% 55%;
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 25 45% 45%;
-    --secondary-foreground: 0 0% 100%;
-    
-    --accent: 40 85% 65%;
-    --accent-foreground: 30 15% 15%;
-    
-    --muted: 30 15% 20%;
-    --muted-foreground: 42 20% 70%;
-    
-    --card: 30 15% 15%;
-    --card-foreground: 42 25% 95%;
-    
-    --popover: 30 15% 15%;
-    --popover-foreground: 42 25% 95%;
-    
-    --border: 30 15% 25%;
-    --input: 30 15% 25%;
-    --ring: 210 85% 55%;
-    
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 45%) 0%, hsl(25 75% 55%) 100%);
+    --gradient-overlay: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
   }
 }
 
@@ -87,5 +57,20 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
   }
 }
