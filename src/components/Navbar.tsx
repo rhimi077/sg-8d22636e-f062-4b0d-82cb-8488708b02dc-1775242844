@@ -8,80 +8,73 @@ import { Button } from "@/components/ui/button";
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/destinations", label: "Destinations" },
-    { href: "/about", label: "About" },
+  const navigation = [
+    { name: "Home", href: "/" },
+    { name: "Destinations", href: "/destinations" },
+    { name: "Provinces", href: "/provinces" },
+    { name: "About", href: "/about" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm">
-      <div className="container-custom">
+    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b shadow-sm">
+      <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-hero flex items-center justify-center transition-transform group-hover:scale-105">
-              <Mountain className="w-6 h-6 text-white" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-xl font-bold text-foreground leading-none">
-                Afghan Travel
-              </span>
-              <span className="text-xs text-muted-foreground leading-none">
-                Discover Afghanistan
-              </span>
-            </div>
+            <Mountain className="w-8 h-8 text-primary group-hover:scale-110 transition-transform" />
+            <span className="text-xl font-serif font-bold bg-gradient-text">
+              Afghan Travel Guide
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+          <div className="hidden md:flex items-center gap-8">
+            {navigation.map((item) => (
               <Link
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors rounded-md hover:bg-muted"
+                key={item.name}
+                href={item.href}
+                className="text-foreground/80 hover:text-foreground font-medium transition-colors relative group"
               >
-                {link.label}
+                {item.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
               </Link>
             ))}
-            <Button asChild className="ml-4" size="sm">
-              <Link href="/destinations">Explore Now</Link>
-            </Button>
+            <Link href="/destinations">
+              <Button className="rounded-full">
+                Explore Now
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
+            className="md:hidden p-2"
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-md hover:bg-muted transition-colors"
             aria-label="Toggle menu"
           >
-            {isOpen ? (
-              <X className="w-6 h-6 text-foreground" />
-            ) : (
-              <Menu className="w-6 h-6 text-foreground" />
-            )}
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
+          <div className="md:hidden py-4 border-t">
+            <div className="flex flex-col gap-4">
+              {navigation.map((item) => (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  key={item.name}
+                  href={item.href}
+                  className="text-foreground/80 hover:text-foreground font-medium px-4 py-2 hover:bg-muted rounded-lg transition-colors"
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors"
                 >
-                  {link.label}
+                  {item.name}
                 </Link>
               ))}
-              <Button asChild className="mt-2">
-                <Link href="/destinations" onClick={() => setIsOpen(false)}>
+              <Link href="/destinations" onClick={() => setIsOpen(false)}>
+                <Button className="w-full rounded-full">
                   Explore Now
-                </Link>
-              </Button>
+                </Button>
+              </Link>
             </div>
           </div>
         )}
